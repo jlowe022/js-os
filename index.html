@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A0F45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J's OS">
+<title>J's OS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#2A0F45;--pur:#4B1C7A;--mid:#7A4BB0;--lav:#C9A8F2;--soft:#F3ECFB;--tint:#F8F4FC;--line:#E6DCF2;--ink:#2B2233;--mut:#5E5170;--bg:#F6F2FB}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.mf{font-family:Montserrat,system-ui,sans-serif}
+a{color:var(--pur)}
+button,input,textarea,select{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:250px;flex:none;background:var(--deep);color:#E9DFF7;padding:26px 16px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:0 10px 22px}
+.logo{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--deep);display:flex;align-items:center;justify-content:center;font:800 18px Montserrat,sans-serif}
+.grp{font:700 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#A98BD0;padding:16px 12px 6px}
+.nav{display:flex;align-items:center;min-height:42px;padding:0 12px;border-radius:10px;color:#E9DFF7;text-decoration:none;font-size:14px}
+.nav:hover{background:rgba(255,255,255,.08)}.nav.on{background:var(--pur);color:#fff;font-weight:700}
+main{flex:1;min-width:0;padding:34px clamp(16px,3vw,44px) 110px}
+.wrap{max-width:1140px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.lbl{font:700 11px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6A3FA0}
+.h1{font:800 clamp(28px,4vw,40px)/1.1 Montserrat,sans-serif;color:var(--deep);margin:6px 0 0}
+.h2{font:800 22px/1.2 Montserrat,sans-serif;color:var(--deep);margin:4px 0 0}
+.sub{color:var(--mut);margin:6px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card.dark{background:var(--deep);border-color:var(--deep);color:#fff}.card.dark .lbl{color:var(--lav)}.card.dark .h2{color:#fff}
+.card.pur{background:var(--pur);border-color:var(--pur);color:#fff}.card.pur .lbl{color:#D6C2F0}.card.pur .h2{color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--min,280px)),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--pur);color:#fff;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--pur);border:1px solid #D9C9EC}.btn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.btn.light{background:var(--soft);color:var(--pur)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pur);margin:1px 0 0;flex:none}
+.chk.done span{color:var(--mut);text-decoration:line-through}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.bar>i{display:block;height:100%;background:var(--pur);border-radius:4px}
+.card.pur .bar,.card.dark .bar{background:rgba(255,255,255,.18)}.card.pur .bar>i,.card.dark .bar>i{background:var(--lav)}
+label.f{display:block;font-size:13px;color:var(--mut)}
+.in{width:100%;border:1px solid #D9C9EC;border-radius:10px;padding:10px 12px;background:#FCFAFE;margin-top:6px;font-size:15px}
+textarea.in{resize:vertical;min-height:90px}
+.pill{display:inline-block;font:700 11px Montserrat,sans-serif;border-radius:999px;padding:6px 11px;background:var(--soft);color:var(--pur);border:0;cursor:pointer}
+.pill.on{background:var(--pur);color:#fff}
+.muted{color:var(--mut);font-size:13px}
+.verse{background:var(--tint);border-radius:14px;padding:16px 18px;font:600 17px/1.45 Montserrat,sans-serif;color:var(--deep)}
+.card.dark .verse{background:rgba(255,255,255,.08);color:#fff}
+.ref{font:500 13px 'DM Sans',sans-serif;color:#6A3FA0;margin-top:8px}.card.dark .ref{color:#CDB9E6}
+.day{border-radius:14px;padding:12px 14px;background:var(--tint)}.day.on{background:var(--deep);color:#fff}
+.day .d{font-size:12px;color:var(--mut)}.day.on .d{color:#CDB9E6}.day b{display:block;font:700 15px Montserrat,sans-serif;margin-top:4px}
+.q4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.q4 button{font:700 11px Montserrat,sans-serif;padding:8px 0;border-radius:8px;border:0;background:var(--soft);color:#6A3FA0;cursor:pointer}
+.q4 button.on{background:var(--pur);color:#fff}
+.cover{aspect-ratio:2/3;border-radius:5px 12px 12px 5px;padding:14px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 7px 0 0 rgba(0,0,0,.18),0 10px 22px rgba(42,15,69,.18);background-size:cover;background-position:center;position:relative;cursor:pointer;border:0;text-align:left;width:100%}
+.cover b{font:800 15px/1.2 Montserrat,sans-serif}.cover small{font-size:11px;opacity:.85}
+.cover.img b,.cover.img small{display:none}
+.cover.sel{outline:3px solid var(--lav);outline-offset:4px}
+.stage{border-radius:12px;padding:10px 12px;font-size:12px;border:0;text-align:left;cursor:pointer;min-height:56px}
+.stage b{display:block;font:700 13px Montserrat,sans-serif;margin-top:2px}
+.S0{background:var(--soft);color:var(--pur)}.S1{background:var(--lav);color:var(--deep)}.S2{background:var(--mid);color:#fff}.S3{background:var(--deep);color:#fff}.S4{background:#fff;color:var(--mut);border:1px dashed #C9B3E6}
+.stage.done{opacity:.45}.stage.done b:after{content:" ✓"}
+.entry{border-top:1px solid var(--line);padding:12px 0}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;min-height:32px}
+.bottom{display:none}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.sheet{position:fixed;inset:0;background:rgba(42,15,69,.45);display:none;z-index:8;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet>div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:12px;background:var(--tint);color:var(--deep);text-decoration:none;font-weight:700}
+@media (max-width:860px){
+ .side{display:none}
+ main{padding:calc(18px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
+ .bottom{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-radius:20px;padding:7px;justify-content:space-around;z-index:7}
+ .bottom a,.bottom button{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;color:#CDB9E6;text-decoration:none;font-size:12px;border-radius:13px;background:none;border:0;cursor:pointer}
+ .bottom .on{background:var(--pur);color:#fff;font-weight:700}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Main"></nav>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+<nav class="bottom" id="bottom" aria-label="Sections"></nav>
+<div class="sheet" id="sheet"><div id="sheetIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="coverFile" accept="image/*" hidden>
+<input type="file" id="importFile" accept="application/json" hidden>
+
+<script>
+// ---------- data ----------
+const VERSES=[
+ ["Commit thy works unto the LORD, and thy thoughts shall be established.","Proverbs 16:3"],
+ ["Trust in the LORD with all thine heart; and lean not unto thine own understanding.","Proverbs 3:5"],
+ ["I can do all things through Christ which strengtheneth me.","Philippians 4:13"],
+ ["But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.","Matthew 6:33"],
+ ["Thy word is a lamp unto my feet, and a light unto my path.","Psalm 119:105"],
+ ["And let us not be weary in well doing: for in due season we shall reap, if we faint not.","Galatians 6:9"],
+ ["Be still, and know that I am God.","Psalm 46:10"],
+ ["Whatsoever ye do, do it heartily, as to the Lord, and not unto men.","Colossians 3:23"],
+ ["This is the day which the LORD hath made; we will rejoice and be glad in it.","Psalm 118:24"],
+ ["For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.","2 Timothy 1:7"],
+ ["Wait on the LORD: be of good courage, and he shall strengthen thine heart.","Psalm 27:14"],
+ ["Delight thyself also in the LORD; and he shall give thee the desires of thine heart.","Psalm 37:4"]
+];
+const GOALS=[
+ {id:"spirit",cat:"Spiritually",title:"Grow in the Word",items:["Reading and studying my Bible"],note:"Log your study in Devotional."},
+ {id:"reading",cat:"Reading",title:"Read 5 books",books:true},
+ {id:"building",cat:"Building",title:"Love, family, the Gospel",items:["Love (platonically; and romantically if The Lord brings it)","Family","Spreading the Gospel"]},
+ {id:"internal",cat:"Growing internally",title:"Become, on purpose",items:[],note:"Reflect monthly: what grew in me, and what still needs work?"},
+ {id:"finance",cat:"Financial building",title:"Build wealth wisely",items:["Investing","Fidelity","Exploring other incomes"]},
+ {id:"youtube",cat:"YouTube",title:"Mindfull Moments + channel",items:["Seeking God on direction in content","Growing","Staying consistent and intentional (recording day, editing day, etc.)","Exploring projects","Mindfull Moments (having guests)"],link:"content"},
+ {id:"present",cat:"Present",title:"Less scrolling, more living",items:["Less social media and doomscrolling","Find a hobby","Live in the moment"],scroll:true}
+];
+const NORTH="My priority is obeying God so I can be where He needs me to be, serving who He needs me to serve; and to live the life of abundance He has for me. I want to live a happy, healthy, wealthy life growing in Christ, enjoying myself, my friends and family, my future husband and family, and getting to the munyun, growing in my career.";
+const WORK=[
+ {id:"w1",title:"Strengthen Your Leadership Voice",sub:"Primary point of contact and instruction for the ENTIRE M+C team",items:["Map communication lines with Ray and Kelsea and share them with the team","Identify how \"J\" communicates: channels, tone, frequency","Tell the team day-to-day questions, schedules and training come to me","Talk to the ministry weekly","Use one conflict process: listen, restate, name what we can and can't do, follow up","Increase my knowledge base: one new area each quarter","Don't overthink: draft, review once, send"]},
+ {id:"w2",title:"Solidify Delegation System",sub:"A team and tools that carry the work",items:["Trust experiments: hand off one task a month","List what I can give away","Write a budget ask for contracted help","Use templates, checklists and tools where people aren't needed","Build two onboarding tracks: non-experienced and experienced","Set a training rhythm for the ministry","Launch an easy-click scheduling system tied to the worship flow"]},
+ {id:"w3",title:"Study Leadership, Build Confidence, Production",sub:"Know my style and lead production with confidence",items:["Complete a SWOT of my leadership style","Study leadership material: one resource per quarter","Apply in bite-size steps: one practice a month","Study production material: terminology, the ins and outs, gear","Set a production standard: pre-service checklist, run-through, review"]}
+];
+const RHYTHM={weekly:["Weekly M+C note","Sunday huddle","Friday leadership win","Hand off one task"],monthly:["Check-in with Ray","One-on-ones with leads","One new leadership habit"]};
+const SPLIT={1:["Chest & Back","+ interval run"],2:["Legs","quad · glute · leg curls"],4:["Athletic & Mobility","+ easy run"],6:["Back, Deadlift & Arms","heavy pull day"]};
+const DAYN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const STAGES=[["Brainstorm","Pray, plan, outline, write"],["Record","Film the episode and B-roll"],["Edit","Cut, captions, thumbnail"],["Post","Publish, clips, captions"],["Flex","Catch up, rest, or a project"]];
+const MOODS=["Grateful","Focused","Peaceful","Tired","Stretched","Joyful"];
+const PROMPTS=["Where did I lead well today?","What am I grateful for right now?","Where did I see God today?","What drained me, and what filled me?","What do I want to remember about today?","What is one thing I'm proud of this week?","What am I carrying that I need to release?"];
+const COLORS=["#2A0F45","#5B2A92","#7A4BB0","#9A6FCB","#3B1463","#4B1C7A"];
+const DEF_BOOKS=[
+ {title:"Dehydrated in The Spirit",status:"reading",note:"Finish"},
+ {title:"The Science of Scaling",status:"next"},
+ {title:"What Hath Justice to Do with Righteousness",status:"shelf"},
+ {title:"Ultra Processed People",status:"shelf"},
+ {title:"Lead Like it Matters",status:"shelf"}
+];
+
+// ---------- state ----------
+const KEY="jos-v1";
+function fresh(){return{checks:{},quarters:{},checkins:{},journal:[],devo:[],daily:{},books:DEF_BOOKS.map((b,i)=>({id:"b"+i,title:b.title,status:b.status,page:"",total:"",quote:"",apply:"",cover:"",finished:""})),content:{done:{},titles:{},ideas:[],guests:[]},ui:{tab:"tide",book:"b0"}}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+S=Object.assign(fresh(),S);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full — try a smaller cover photo")}}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const mkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+const now=()=>new Date();
+function wkey(d){const t=new Date(d);t.setHours(0,0,0,0);t.setDate(t.getDate()-((t.getDay()+6)%7));return dkey(t)}
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmt=d=>DAYN[d.getDay()]+", "+MON[d.getMonth()].slice(0,3)+" "+d.getDate();
+function doy(d){return Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)}
+const verse=()=>VERSES[doy(now())%VERSES.length];
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1800)}
+function chk(id,label){const on=!!S.checks[id];return `<label class="chk ${on?"done":""}"><input type="checkbox" data-chk="${esc(id)}" ${on?"checked":""}><span>${esc(label)}</span></label>`}
+function pct(a,b){return b?Math.round(a/b*100):0}
+function countDone(prefix,n){let c=0;for(let i=0;i<n;i++)if(S.checks[prefix+i])c++;return c}
+
+// ---------- content fridays ----------
+function stageOf(d){return Math.min(Math.ceil(d.getDate()/7),5)-1}
+function nextFriday(from){const d=new Date(from);d.setHours(0,0,0,0);d.setDate(d.getDate()+((5-d.getDay()+7)%7));return d}
+function fridaysOf(y,m){const r=[];const d=new Date(y,m,1);while(d.getDay()!==5)d.setDate(d.getDate()+1);while(d.getMonth()===m){r.push(new Date(d));d.setDate(d.getDate()+7)}return r}
+
+// ---------- nav ----------
+const NAV=[["today","Today"],["goals","2027 Goals"],["G","Work"],["work","Leadership + M&C"],["G","Fitness"],["fitness","Hybrid training"],["G","Personal"],["devo","Devotional"],["journal","Journal"],["books","Book hub"],["G","Create"],["content","Content Fridays"],["G","App"],["review","Year in review"],["settings","Backup & settings"]];
+function drawNav(r){
+ document.getElementById("side").innerHTML=`<div class="brand"><div class="logo">J</div><div><div class="mf" style="font-weight:800;color:#fff">J's OS</div><div style="font-size:12px;color:#BFA8DD">Life, led on purpose</div></div></div>`+NAV.map(([k,l])=>k==="G"?`<div class="grp">${l}</div>`:`<a class="nav ${r===k?"on":""}" href="#${k}">${l}</a>`).join("");
+ const main=[["today","Today"],["goals","Goals"],["fitness","Fitness"],["books","Books"]];
+ const inMain=main.some(m=>m[0]===r);
+ document.getElementById("bottom").innerHTML=main.map(([k,l])=>`<a class="${r===k?"on":""}" href="#${k}">${l}</a>`).join("")+`<button class="${inMain?"":"on"}" data-act="more">More</button>`;
+ document.getElementById("sheetIn").innerHTML=NAV.filter(n=>n[0]!=="G").map(([k,l])=>`<a href="#${k}">${l}</a>`).join("");
+}
+
+// ---------- views ----------
+const V={};
+V.today=()=>{
+ const d=now(),h=d.getHours(),dk=dkey(d),[vt,vr]=verse();
+ const sp=SPLIT[d.getDay()];
+ const fr=nextFriday(d),st=STAGES[stageOf(fr)];
+ const cur=S.books.find(b=>b.status==="reading")||S.books.find(b=>b.status!=="done");
+ const fin=S.books.filter(b=>b.status==="done").length;
+ const eom=new Date(d.getFullYear(),d.getMonth()+1,0);
+ const wk=wkey(d),wd=RHYTHM.weekly.filter((x,i)=>S.checks["rw-"+wk+"-"+i]).length;
+ const dl=S.daily[dk]||{};
+ return `
+ <div class="between"><div><div class="lbl">${fmt(d)}, ${d.getFullYear()}</div><h1 class="h1">Good ${h<12?"morning":h<17?"afternoon":"evening"}, J.</h1><p class="sub">Three goals, one body, one heart. Here's today.</p></div>
+ <div class="row"><a class="btn" href="#journal">+ Journal</a><a class="btn ghost" href="#goals">Check in</a></div></div>
+ <div class="card dark"><div class="lbl">Today's word</div><div class="verse" style="margin-top:10px">“${esc(vt)}”<div class="ref">${vr} · KJV</div></div></div>
+ <div class="card"><div class="lbl">Today's three</div>
+  ${chk("t-"+dk+"-w","Work: "+(RHYTHM.weekly.find((x,i)=>!S.checks["rw-"+wk+"-"+i])||"Weekly rhythm done — rest in it"))}
+  ${chk("t-"+dk+"-f","Fitness: "+(sp?sp[0]+" "+sp[1]:"Recovery day: walk, stretch, hydrate"))}
+  ${chk("t-"+dk+"-p","Personal: Bible study + journal entry")}
+ </div>
+ <div class="grid" style="--min:230px">
+  <a class="card pur" href="#work" style="text-decoration:none"><div class="lbl">Work · this week</div><div class="h2" style="font-size:19px;margin-top:8px">${wd} of ${RHYTHM.weekly.length} rhythms done</div><div class="bar" style="margin-top:12px"><i style="width:${pct(wd,RHYTHM.weekly.length)}%"></i></div></a>
+  <a class="card" href="#fitness" style="text-decoration:none;color:inherit"><div class="lbl">Fitness · today</div><div class="h2" style="font-size:19px;margin-top:8px">${sp?esc(sp[0]):"Recovery"}</div><div class="muted">${sp?"Tide · "+esc(sp[1]):"No lift today"}</div></a>
+  <a class="card" href="#books" style="text-decoration:none;color:inherit"><div class="lbl">Reading · ${fin} of 5</div><div class="h2" style="font-size:19px;margin-top:8px">${esc(cur?cur.title:"All five done!")}</div><div class="muted">${cur&&cur.page?"Page "+esc(cur.page)+(cur.total?" of "+esc(cur.total):""):"Tap to move your bookmark"}</div></a>
+  <a class="card dark" href="#content" style="text-decoration:none"><div class="lbl">Content Friday · ${fmt(fr)}</div><div class="h2" style="font-size:19px;margin-top:8px">${st[0]}</div><div style="font-size:13px;color:#E3D6F5">${st[1]}</div></a>
+ </div>
+ <div class="grid" style="--min:300px">
+  <div class="card"><div class="lbl">Quick log</div><div class="grid" style="--min:120px;gap:10px;margin-top:6px">
+   <label class="f">Water (oz)<input class="in" inputmode="decimal" data-daily="water" value="${esc(dl.water)}"></label>
+   <label class="f">Body weight (lb)<input class="in" inputmode="decimal" data-daily="weight" value="${esc(dl.weight)}"></label></div>
+   ${chk("scroll-"+dk,"Scroll-free day (no doomscrolling)")}</div>
+  <a class="card" href="#goals" style="text-decoration:none;color:inherit"><div class="lbl">2027 Goals</div><div class="h2" style="font-size:19px;margin-top:8px">Next check-in: ${MON[eom.getMonth()].slice(0,3)} ${eom.getDate()}</div><div class="row" style="margin-top:12px;gap:6px">${GOALS.map(g=>`<span class="pill">${g.cat}</span>`).join("")}</div></a>
+ </div>`;
+};
+V.goals=()=>{
+ const d=now(),mk=mkey(d),ci=S.checkins[mk]||{};
+ const fin=S.books.filter(b=>b.status==="done").length;
+ const wk=wkey(d);
+ const card=g=>{
+  let body="";
+  if(g.books)body=S.books.map(b=>`<label class="chk ${b.status==="done"?"done":""}"><input type="checkbox" data-bookdone="${b.id}" ${b.status==="done"?"checked":""}><span>${esc(b.title)}</span></label>`).join("")+`<a href="#books" class="muted">Open Book hub →</a>`;
+  else body=g.items.map((t,i)=>chk("g-"+g.id+"-"+i,t)).join("");
+  if(g.note)body+=`<div class="muted" style="margin-top:4px">${g.note}</div>`;
+  if(g.link)body+=`<a href="#${g.link}" class="muted" style="display:block;margin-top:4px">Open Content Fridays →</a>`;
+  if(g.scroll){const days=[...Array(7)].map((_,i)=>{const x=new Date(wk+"T00:00");x.setDate(x.getDate()+i);const on=S.checks["scroll-"+dkey(x)];return `<span style="flex:1;text-align:center;font-size:11px;padding:6px 0;border-radius:6px;background:${on?"var(--pur)":"var(--soft)"};color:${on?"#fff":"#6A3FA0"}">${DAYN[x.getDay()][0]}</span>`}).join("");body+=`<div class="muted" style="margin-top:8px">Scroll-free days this week</div><div class="row" style="gap:4px;margin-top:4px">${days}</div>`}
+  const qs=["Q1","Q2","Q3","Q4"].map(q=>{const k=g.id+"-"+q;return `<button data-q="${k}" class="${S.quarters[k]?"on":""}" aria-pressed="${!!S.quarters[k]}">${q}${S.quarters[k]?" ✓":""}</button>`}).join("");
+  return `<div class="card" style="display:flex;flex-direction:column"><div class="lbl">${g.cat}</div><div class="h2" style="font-size:19px;margin-bottom:8px">${g.title}</div>${body}<div style="margin-top:auto"><div class="muted" style="margin-top:12px">Quarter checkpoints</div><div class="q4" style="margin-top:6px">${qs}</div></div></div>`;
+ };
+ return `
+ <div class="between"><div><div class="lbl">Goals hub</div><h1 class="h1">2027 Focus + Goals</h1></div><div class="row"><a class="btn ghost" href="#review">Year in review</a></div></div>
+ <div class="card dark"><div class="lbl">My north star · Building</div><p class="mf" style="font-weight:600;font-size:17px;line-height:1.55;margin:10px 0 0">${NORTH}</p></div>
+ <div class="grid" style="--min:200px">
+  <div class="card"><div class="lbl">Books</div><div class="h2">${fin} of 5</div></div>
+  <div class="card"><div class="lbl">Bible study days</div><div class="h2">${S.devo.filter(e=>e.date.startsWith(mk)).length} this month</div></div>
+  <div class="card"><div class="lbl">Journal entries</div><div class="h2">${S.journal.length} total</div></div>
+  <div class="card"><div class="lbl">Content Fridays</div><div class="h2">${Object.values(S.content.done).filter(Boolean).length} done</div></div>
+ </div>
+ <div class="grid" style="--min:310px">${GOALS.map(card).join("")}
+  <a class="card" href="#work" style="text-decoration:none;color:inherit;background:var(--tint)"><div class="lbl">Work</div><div class="h2" style="font-size:19px">Leadership + Media &amp; Creative</div><p class="muted">${WORK.map(w=>w.title).join(" · ")}</p><span class="muted">Open work goals →</span></a>
+ </div>
+ <div class="card"><div class="between"><div><div class="lbl">Monthly check-in</div><div class="h2">${MON[d.getMonth()]} ${d.getFullYear()}</div><p class="muted" style="margin:6px 0 0">Where am I, what helped, what's next? Saved by month for your year in review.</p></div></div>
+  <div class="grid" style="--min:280px;margin-top:14px">${GOALS.concat([{id:"work",cat:"Work"}]).map(g=>`<label class="f">${g.cat}<textarea class="in" data-ci="${g.id}" rows="3">${esc(ci[g.id])}</textarea></label>`).join("")}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="saveci">Save check-in</button></div></div>`;
+};
+V.work=()=>{
+ const d=now(),wk=wkey(d),mk=mkey(d);
+ return `<div><div class="lbl">Work · Leadership + Media &amp; Creative</div><h1 class="h1">2027 leadership goals</h1><p class="sub">Ray: division-wide movement · J: day-to-day operations + training · Kelsea: live graphics</p></div>
+ <div class="grid" style="--min:300px">${WORK.map((w,n)=>{const c=countDone(w.id+"-",w.items.length);return `<div class="card"><div class="lbl">0${n+1}</div><div class="h2" style="font-size:18px">${w.title}</div><p class="muted" style="margin:4px 0 10px">${w.sub}</p><div class="bar"><i style="width:${pct(c,w.items.length)}%"></i></div><div class="muted" style="margin:6px 0 6px">${c} of ${w.items.length} done</div>${w.items.map((t,i)=>chk(w.id+"-"+i,t)).join("")}</div>`}).join("")}</div>
+ <div class="grid" style="--min:300px">
+  <div class="card pur"><div class="lbl">This week's rhythm</div>${RHYTHM.weekly.map((t,i)=>chk("rw-"+wk+"-"+i,t)).join("")}<div style="font-size:12px;color:#D6C2F0;margin-top:6px">Resets every Monday</div></div>
+  <div class="card"><div class="lbl">This month's rhythm</div>${RHYTHM.monthly.map((t,i)=>chk("rm-"+mk+"-"+i,t)).join("")}<div class="muted" style="margin-top:6px">Resets each month · Quarterly: service check-in + goal review</div></div>
+ </div>`;
+};
+V.fitness=()=>{
+ const d=now(),dk=dkey(d),dl=S.daily[dk]||{};
+ const days=[1,2,3,4,5,6,0].map(i=>{const s=SPLIT[i];return `<div class="day ${i===d.getDay()?"on":""}"><div class="d">${DAYN[i]}${i===d.getDay()?" · Today":""}</div><b>${s?esc(s[0]):i===5?"Rest · Content Friday":"Rest / recover"}</b><div class="d">${s?esc(s[1]):""}</div></div>`}).join("");
+ const hist=Object.keys(S.daily).sort().reverse().slice(0,7).map(k=>{const x=S.daily[k];return `<div class="entry row" style="justify-content:space-between"><b class="mf" style="font-size:13px">${k}</b><span class="muted">${x.weight?x.weight+" lb · ":""}${x.water?x.water+" oz · ":""}${x.pace?x.pace+" pace":""}</span></div>`}).join("")||`<p class="muted">Your daily logs will show up here.</p>`;
+ return `<div class="between"><div><div class="lbl">Fitness · Hybrid training</div><h1 class="h1">This week's split</h1><p class="sub">Tide · 4-day. Full workouts, sets and your workout journal live in your Hybrid app.</p></div><a class="btn" href="https://j-hybridv1.netlify.app" target="_blank" rel="noopener">Open Hybrid app ↗</a></div>
+ <div class="grid" style="--min:140px">${days}</div>
+ <div class="grid" style="--min:300px">
+  <div class="card"><div class="lbl">Today's log · ${fmt(d)}</div><div class="grid" style="--min:120px;gap:10px;margin-top:6px">
+   <label class="f">Body weight (lb)<input class="in" inputmode="decimal" data-daily="weight" value="${esc(dl.weight)}"></label>
+   <label class="f">Water (oz)<input class="in" inputmode="decimal" data-daily="water" value="${esc(dl.water)}"></label>
+   <label class="f">Run pace<input class="in" placeholder="min / mile" data-daily="pace" value="${esc(dl.pace)}"></label></div>
+   ${chk("t-"+dk+"-f","Workout done")}</div>
+  <div class="card"><div class="lbl">Last 7 logs</div>${hist}</div>
+ </div>`;
+};
+V.devo=()=>{
+ const d=now(),[vt,vr]=verse(),dk=dkey(d),e=S.devo.find(x=>x.date===dk)||{};
+ const list=S.devo.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,20).map(x=>`<div class="entry"><div class="row" style="justify-content:space-between"><b class="mf" style="font-size:13px">${x.date} · ${esc(x.passage||"")}</b><button class="x" data-deldevo="${x.date}">Delete</button></div><div style="white-space:pre-wrap">${esc(x.reflection)}</div>${x.prayer?`<div class="muted" style="margin-top:4px">Prayer: ${esc(x.prayer)}</div>`:""}</div>`).join("")||`<p class="muted">Your study notes will collect here.</p>`;
+ return `<div><div class="lbl">Personal · Devotional</div><h1 class="h1">Reading and studying my Bible</h1><p class="sub">${S.devo.filter(x=>x.date.startsWith(mkey(d))).length} study days this month</p></div>
+ <div class="card dark"><div class="lbl">Today's word</div><div class="verse" style="margin-top:10px">“${esc(vt)}”<div class="ref">${vr} · KJV</div></div></div>
+ <div class="card"><div class="lbl">Today's study · ${fmt(d)}</div>
+  <label class="f" style="margin-top:8px">What I read<input class="in" id="dv-p" placeholder="e.g. James 1" value="${esc(e.passage)}"></label>
+  <label class="f" style="margin-top:10px">What is God showing me?<textarea class="in" id="dv-r" rows="4">${esc(e.reflection)}</textarea></label>
+  <label class="f" style="margin-top:10px">Prayer focus<input class="in" id="dv-pr" value="${esc(e.prayer)}"></label>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="savedevo">Save today's study</button></div></div>
+ <div class="card"><div class="lbl">Past studies</div>${list}</div>`;
+};
+V.journal=()=>{
+ const d=now(),p=PROMPTS[doy(d)%PROMPTS.length];
+ const list=S.journal.slice().reverse().slice(0,30).map(x=>`<div class="entry"><div class="row" style="justify-content:space-between"><b class="mf" style="font-size:13px">${esc(x.date)}${x.mood?" · "+esc(x.mood):""}</b><button class="x" data-deljr="${x.id}">Delete</button></div>${x.prompt?`<div class="muted">${esc(x.prompt)}</div>`:""}<div style="white-space:pre-wrap;margin-top:4px">${esc(x.text)}</div></div>`).join("")||`<p class="muted">No entries yet. Your first one starts the story of 2027.</p>`;
+ return `<div><div class="lbl">Personal · Journal</div><h1 class="h1">Today's entry</h1></div>
+ <div class="card"><div class="muted">How am I today?</div><div class="row" style="margin:8px 0 12px;gap:6px" id="moods">${MOODS.map(m=>`<button class="pill" data-mood="${m}">${m}</button>`).join("")}</div>
+  <label class="f">Prompt: ${p}<textarea class="in" id="jr-t" rows="6"></textarea></label>
+  <div class="row" style="margin-top:12px"><button class="btn" data-act="savejr" data-prompt="${esc(p)}">Save entry</button></div></div>
+ <div class="card"><div class="lbl">Past entries · ${S.journal.length}</div>${list}</div>`;
+};
+V.books=()=>{
+ const fin=S.books.filter(b=>b.status==="done").length;
+ const sel=S.books.find(b=>b.id===S.ui.book)||S.books[0];
+ const lbl={reading:"Reading now",next:"Up next",shelf:"On the shelf",done:"Finished"};
+ const shelf=S.books.map((b,i)=>`<div><button class="cover ${b.cover?"img":""} ${b.id===sel.id?"sel":""}" data-book="${b.id}" style="${b.cover?`background-image:url(${b.cover})`:`background:${COLORS[i%COLORS.length]}`}" aria-label="${esc(b.title)}"><small>${lbl[b.status]}</small><b>${esc(b.title)}</b><small>${b.cover?"":"Tap · add cover"}</small></button><div class="muted" style="margin-top:10px;font-weight:700;color:${b.status==="done"?"var(--pur)":"var(--mut)"}">${lbl[b.status]}${b.status==="done"?" ✓":""}</div></div>`).join("");
+ const p=+sel.page||0,t=+sel.total||0,pc=t?Math.min(100,pct(p,t)):0;
+ return `<div class="between"><div><div class="lbl">Book hub</div><h1 class="h1">My 2027 bookshelf</h1></div><div style="flex:0 1 320px;min-width:220px"><div class="row" style="justify-content:space-between"><b class="mf">${fin} of 5 finished</b><span class="muted">≈ one every 10 weeks</span></div><div class="bar" style="height:10px;margin-top:8px"><i style="width:${fin*20}%"></i></div></div></div>
+ <div class="card" style="padding:22px 22px 0"><div class="grid" style="--min:140px;gap:20px;align-items:end">${shelf}</div><div style="height:14px;margin:18px -22px 0;background:var(--pur);border-radius:0 0 18px 18px"></div></div>
+ <div class="grid" style="--min:320px">
+  <div class="card"><div class="lbl">Book marker</div><div class="h2">${esc(sel.title)}</div>
+   <div style="position:relative;height:14px;border-radius:7px;background:var(--soft);margin:22px 0 8px"><div id="bkfill" style="width:${pc}%;height:100%;border-radius:7px;background:var(--pur)"></div><svg id="bkmark" aria-hidden="true" width="18" height="28" viewBox="0 0 18 28" style="position:absolute;left:calc(${pc}% - 9px);top:-7px"><path d="M0 0h18v28l-9-7-9 7z" fill="#2A0F45"/></svg></div>
+   <div class="row muted" style="justify-content:space-between"><span id="bktxt">${t?pc+"% · page "+p:"Add your page count"}</span><span id="bktot">${t?t+" pages":""}</span></div>
+   <div class="grid" style="--min:120px;gap:10px;margin-top:14px"><label class="f">I'm on page<input class="in" inputmode="numeric" data-bk="page" value="${esc(sel.page)}"></label><label class="f">Total pages<input class="in" inputmode="numeric" data-bk="total" value="${esc(sel.total)}"></label></div>
+   <div class="row" style="margin-top:12px;gap:8px">
+    <button class="btn sm" data-act="bkstatus" data-v="${sel.status==="done"?"reading":"done"}">${sel.status==="done"?"Mark not finished":"Mark finished"}</button>
+    ${sel.status!=="reading"&&sel.status!=="done"?`<button class="btn sm ghost" data-act="bkstatus" data-v="reading">Start reading</button>`:""}
+    <button class="btn sm ghost" data-act="cover">${sel.cover?"Change":"Upload"} cover photo</button>
+    ${sel.cover?`<button class="btn sm ghost" data-act="rmcover">Remove photo</button>`:""}
+   </div></div>
+  <div class="card"><div class="lbl">Reading notes</div><div class="h2">What I'm taking away</div>
+   <label class="f" style="margin-top:10px">Quote or passage that stood out<textarea class="in" data-bk="quote" rows="3">${esc(sel.quote)}</textarea></label>
+   <label class="f" style="margin-top:10px">How I'll apply it<textarea class="in" data-bk="apply" rows="3">${esc(sel.apply)}</textarea></label>
+   <div class="muted" style="margin-top:8px">Notes save as you type.</div></div>
+ </div>`;
+};
+V.content=()=>{
+ const d=now(),y=d.getFullYear()<2027?2027:d.getFullYear();
+ const fr=nextFriday(d),st=stageOf(fr),mk=mkey(fr);
+ const mf=fridaysOf(fr.getFullYear(),fr.getMonth());
+ const totalDone=Object.values(S.content.done).filter(Boolean).length;
+ const cal=[...Array(12)].map((_,m)=>`<b class="mf" style="font-size:13px;color:var(--deep);align-self:center">${MON[m].slice(0,3)}</b>`+[0,1,2,3,4].map(i=>{const f=fridaysOf(y,m)[i];if(!f)return "<div></div>";const k=dkey(f);return `<button class="stage S${i} ${S.content.done[k]?"done":""}" data-fri="${k}">${MON[m].slice(0,3)} ${f.getDate()}<b>${STAGES[i][0]}</b></button>`}).join("")).join("");
+ return `<div><div class="lbl">YouTube + Mindfull Moments</div><h1 class="h1">Content Fridays</h1><p class="sub">Every Friday has one job. One piece moves through one stage at a time.</p></div>
+ <div class="grid" style="--min:170px">${STAGES.map((s,i)=>`<div class="stage S${i}" style="padding:16px;cursor:default"><span>${i<4?["1st","2nd","3rd","4th"][i]:"5th"} Friday</span><b style="font-size:18px">${s[0]}</b><div style="margin-top:4px">${s[1]}</div></div>`).join("")}</div>
+ <div class="grid" style="--min:320px">
+  <div class="card"><div class="lbl">Next up · ${fmt(fr)}</div><div class="h2">${STAGES[st][0]}</div>
+   <label class="f" style="margin-top:12px">${MON[fr.getMonth()]}'s piece<input class="in" data-ep="${mk}" placeholder="Episode or video title" value="${esc(S.content.titles[mk])}"></label>
+   <div style="margin-top:10px">${mf.map((f,i)=>{const k=dkey(f);return `<label class="chk ${S.content.done[k]?"done":""}"><input type="checkbox" data-frichk="${k}" ${S.content.done[k]?"checked":""}><span>${STAGES[Math.min(i,4)][0]} · ${fmt(f)}</span></label>`}).join("")}</div></div>
+  <div class="card"><div class="lbl">Idea bank · seeking God on direction</div>
+   <div class="row" style="margin-top:8px;gap:8px;flex-wrap:nowrap"><input class="in" id="idea" placeholder="New idea" style="margin:0"><button class="btn sm" data-act="addidea">Add</button></div>
+   ${S.content.ideas.map((x,i)=>`<div class="entry row" style="justify-content:space-between;padding:8px 0"><span>${esc(x)}</span><button class="x" data-delidea="${i}">Remove</button></div>`).join("")||`<p class="muted">Pillars: fitness · faith + lifestyle · media + production</p>`}
+   <div class="lbl" style="margin-top:14px">Mindfull Moments · guests</div>
+   <div class="row" style="margin-top:8px;gap:8px;flex-wrap:nowrap"><input class="in" id="guest" placeholder="Guest name" style="margin:0"><button class="btn sm" data-act="addguest">Add</button></div>
+   ${S.content.guests.map((g,i)=>`<div class="row" style="justify-content:space-between"><label class="chk ${g.done?"done":""}"><input type="checkbox" data-guest="${i}" ${g.done?"checked":""}><span>${esc(g.name)}</span></label><button class="x" data-delguest="${i}">Remove</button></div>`).join("")}
+  </div>
+ </div>
+ <div class="card"><div class="between"><div><div class="lbl">Friday calendar · tap to mark done</div><div class="h2">${y}</div></div><span class="muted">${totalDone} Fridays done</span></div>
+  <div style="overflow-x:auto;margin-top:14px"><div style="display:grid;grid-template-columns:44px repeat(5,minmax(92px,1fr));gap:6px;min-width:520px">${cal}</div></div></div>`;
+};
+V.review=()=>{
+ const months=Object.keys(S.checkins).sort();
+ const fin=S.books.filter(b=>b.status==="done");
+ return `<div><div class="lbl">Look back</div><h1 class="h1">Year in review</h1><p class="sub">Everything you've checked in, finished and written.</p></div>
+ <div class="grid" style="--min:200px">
+  <div class="card pur"><div class="lbl">Books finished</div><div class="h2">${fin.length} of 5</div><div style="font-size:13px;margin-top:6px">${fin.map(b=>esc(b.title)).join(" · ")||"—"}</div></div>
+  <div class="card"><div class="lbl">Bible study days</div><div class="h2">${S.devo.length}</div></div>
+  <div class="card"><div class="lbl">Journal entries</div><div class="h2">${S.journal.length}</div></div>
+  <div class="card"><div class="lbl">Content Fridays</div><div class="h2">${Object.values(S.content.done).filter(Boolean).length}</div></div>
+ </div>
+ ${months.map(m=>{const c=S.checkins[m];const [yy,mm]=m.split("-");return `<div class="card"><div class="lbl">Check-in</div><div class="h2">${MON[+mm-1]} ${yy}</div>${GOALS.concat([{id:"work",cat:"Work"}]).filter(g=>c[g.id]).map(g=>`<div class="entry"><b class="mf" style="font-size:13px">${g.cat}</b><div style="white-space:pre-wrap">${esc(c[g.id])}</div></div>`).join("")}</div>`}).join("")||`<div class="card"><p class="muted" style="margin:0">Your monthly check-ins will appear here. Start one from the Goals hub.</p></div>`}`;
+};
+V.settings=()=>`<div><div class="lbl">App</div><h1 class="h1">Backup &amp; settings</h1><p class="sub">Everything you enter is saved on this device only. Back it up now and then so nothing is lost if you clear your browser or get a new phone.</p></div>
+ <div class="grid" style="--min:280px">
+  <div class="card"><div class="lbl">Backup</div><div class="h2" style="font-size:19px">Download a backup</div><p class="muted">Saves a small file with all your goals, journal, studies, books and logs.</p><button class="btn" data-act="export">Download backup</button></div>
+  <div class="card"><div class="lbl">Restore</div><div class="h2" style="font-size:19px">Load a backup</div><p class="muted">Replaces what's on this device with a backup file.</p><button class="btn ghost" data-act="import">Choose backup file</button></div>
+  <div class="card"><div class="lbl">Install</div><div class="h2" style="font-size:19px">Put J's OS on your home screen</div><p class="muted">iPhone: open in Safari → Share → Add to Home Screen.<br>Android: Chrome menu → Install app.</p></div>
+ </div>`;
+
+// ---------- render + events ----------
+function route(){const r=(location.hash||"#today").slice(1);return V[r]?r:"today"}
+function render(keepScroll){const r=route();drawNav(r);document.getElementById("view").innerHTML=V[r]();document.getElementById("sheet").classList.remove("on");if(!keepScroll)window.scrollTo(0,0);document.title="J's OS · "+(NAV.find(n=>n[0]===r)||[,""])[1]}
+addEventListener("hashchange",()=>render());
+document.addEventListener("change",e=>{
+ const t=e.target;
+ if(t.dataset.chk){S.checks[t.dataset.chk]=t.checked;save();render(true)}
+ else if(t.dataset.bookdone){const b=S.books.find(x=>x.id===t.dataset.bookdone);b.status=t.checked?"done":"shelf";b.finished=t.checked?dkey(now()):"";save();render(true)}
+ else if(t.dataset.frichk){S.content.done[t.dataset.frichk]=t.checked;save();render(true)}
+ else if(t.dataset.guest){S.content.guests[+t.dataset.guest].done=t.checked;save();render(true)}
+});
+document.addEventListener("input",e=>{
+ const t=e.target,dk=dkey(now());
+ if(t.dataset.daily){(S.daily[dk]=S.daily[dk]||{})[t.dataset.daily]=t.value;save()}
+ else if(t.dataset.bk){const b=S.books.find(x=>x.id===S.ui.book)||S.books[0];b[t.dataset.bk]=t.value;save();if(t.dataset.bk==="page"||t.dataset.bk==="total")updMarker()}
+ else if(t.dataset.ep){S.content.titles[t.dataset.ep]=t.value;save()}
+});
+function updMarker(){const b=S.books.find(x=>x.id===S.ui.book)||S.books[0],p=+b.page||0,t=+b.total||0,pc=t?Math.min(100,pct(p,t)):0;const f=document.getElementById("bkfill");if(!f)return;f.style.width=pc+"%";document.getElementById("bkmark").style.left="calc("+pc+"% - 9px)";document.getElementById("bktxt").textContent=t?pc+"% · page "+p:"Add your page count";document.getElementById("bktot").textContent=t?t+" pages":""}
+let mood="";
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ const a=t.dataset.act;
+ if(t.dataset.q){S.quarters[t.dataset.q]=!S.quarters[t.dataset.q];save();render(true);return}
+ if(t.dataset.mood){mood=mood===t.dataset.mood?"":t.dataset.mood;document.querySelectorAll("[data-mood]").forEach(b=>b.classList.toggle("on",b.dataset.mood===mood));return}
+ if(t.dataset.book){S.ui.book=t.dataset.book;save();render(true);return}
+ if(t.dataset.fri){S.content.done[t.dataset.fri]=!S.content.done[t.dataset.fri];save();render(true);return}
+ if(t.dataset.deljr){if(confirm("Delete this entry?")){S.journal=S.journal.filter(x=>x.id!==t.dataset.deljr);save();render(true)}return}
+ if(t.dataset.deldevo){if(confirm("Delete this study?")){S.devo=S.devo.filter(x=>x.date!==t.dataset.deldevo);save();render(true)}return}
+ if(t.dataset.delidea){S.content.ideas.splice(+t.dataset.delidea,1);save();render(true);return}
+ if(t.dataset.delguest){S.content.guests.splice(+t.dataset.delguest,1);save();render(true);return}
+ if(a==="more"){document.getElementById("sheet").classList.add("on")}
+ if(a==="saveci"){const m=mkey(now()),o={};document.querySelectorAll("[data-ci]").forEach(x=>{if(x.value.trim())o[x.dataset.ci]=x.value});S.checkins[m]=o;save();toast("Check-in saved")}
+ if(a==="savedevo"){const dk=dkey(now());const o={date:dk,passage:document.getElementById("dv-p").value,reflection:document.getElementById("dv-r").value,prayer:document.getElementById("dv-pr").value};S.devo=S.devo.filter(x=>x.date!==dk).concat(o);S.checks["g-spirit-0"]=true;save();toast("Study saved");render(true)}
+ if(a==="savejr"){const v=document.getElementById("jr-t").value.trim();if(!v){toast("Write something first");return}S.journal.push({id:String(Date.now()),date:fmt(now())+", "+now().getFullYear(),mood,prompt:t.dataset.prompt,text:v});mood="";save();toast("Entry saved");render(true)}
+ if(a==="bkstatus"){const b=S.books.find(x=>x.id===S.ui.book)||S.books[0];if(t.dataset.v==="reading")S.books.forEach(x=>{if(x.status==="reading"&&x!==b)x.status="shelf"});b.status=t.dataset.v;b.finished=t.dataset.v==="done"?dkey(now()):"";save();toast(t.dataset.v==="done"?"Finished! "+S.books.filter(x=>x.status==="done").length+" of 5":"Updated");render(true)}
+ if(a==="cover")document.getElementById("coverFile").click();
+ if(a==="rmcover"){(S.books.find(x=>x.id===S.ui.book)||S.books[0]).cover="";save();render(true)}
+ if(a==="addidea"){const i=document.getElementById("idea");if(i.value.trim()){S.content.ideas.push(i.value.trim());save();render(true)}}
+ if(a==="addguest"){const i=document.getElementById("guest");if(i.value.trim()){S.content.guests.push({name:i.value.trim(),done:false});save();render(true)}}
+ if(a==="export"){const b=new Blob([JSON.stringify(S)],{type:"application/json"});const u=URL.createObjectURL(b);const l=document.createElement("a");l.href=u;l.download="js-os-backup-"+dkey(now())+".json";l.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ if(a==="import")document.getElementById("importFile").click();
+});
+document.getElementById("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")e.target.classList.remove("on")});
+document.getElementById("coverFile").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const img=new Image();img.onload=()=>{const W=360,sc=Math.min(1,W/img.width),c=document.createElement("canvas");c.width=img.width*sc;c.height=img.height*sc;c.getContext("2d").drawImage(img,0,0,c.width,c.height);(S.books.find(x=>x.id===S.ui.book)||S.books[0]).cover=c.toDataURL("image/jpeg",.8);save();render(true);toast("Cover added")};img.src=r.result};
+ r.readAsDataURL(f);e.target.value="";
+});
+document.getElementById("importFile").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.checks||!o.books)throw 0;if(confirm("Replace everything on this device with this backup?")){S=Object.assign(fresh(),o);save();toast("Backup restored");render()}}catch(x){toast("That file isn't a J's OS backup")}};
+ r.readAsText(f);e.target.value="";
+});
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
