@@ -174,7 +174,7 @@ function fridaysOf(y,m){const r=[];const d=new Date(y,m,1);while(d.getDay()!==5)
 // ---------- nav ----------
 const NAV=[["today","Today"],["goals","2027 Goals"],["G","Work"],["work","Leadership + M&C"],["G","Fitness"],["fitness","Hybrid training"],["G","Personal"],["devo","Devotional"],["journal","Journal"],["books","Book hub"],["G","Create"],["content","Content Fridays"],["G","App"],["review","Year in review"],["settings","Backup & settings"]];
 function drawNav(r){
- document.getElementById("side").innerHTML=`<div class="brand"><div class="logo">J</div><div><div class="mf" style="font-weight:800;color:#fff">J's OS</div><div style="font-size:12px;color:#BFA8DD">Life, led on purpose</div></div></div>`+NAV.map(([k,l])=>k==="G"?`<div class="grp">${l}</div>`:`<a class="nav ${r===k?"on":""}" href="#${k}">${l}</a>`).join("");
+ document.getElementById("side").innerHTML=`<div class="brand"><div class="logo">J</div><div><div class="mf" style="font-weight:800;color:#fff">J's OS</div><div style="font-size:12px;color:#BFA8DD">One Day at a Time</div></div></div>`+NAV.map(([k,l])=>k==="G"?`<div class="grp">${l}</div>`:`<a class="nav ${r===k?"on":""}" href="#${k}">${l}</a>`).join("");
  const main=[["today","Today"],["goals","Goals"],["fitness","Fitness"],["books","Books"]];
  const inMain=main.some(m=>m[0]===r);
  document.getElementById("bottom").innerHTML=main.map(([k,l])=>`<a class="${r===k?"on":""}" href="#${k}">${l}</a>`).join("")+`<button class="${inMain?"":"on"}" data-act="more">More</button>`;
