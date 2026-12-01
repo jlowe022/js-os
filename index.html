@@ -86,9 +86,25 @@ textarea.in{resize:vertical;min-height:90px}
  .bottom a,.bottom button{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;color:#CDB9E6;text-decoration:none;font-size:12px;border-radius:13px;background:none;border:0;cursor:pointer}
  .bottom .on{background:var(--pur);color:#fff;font-weight:700}
 }
+#splash{position:fixed;inset:0;z-index:20;background:radial-gradient(120% 90% at 50% 0%,#4B1C7A 0%,#2A0F45 55%,#1A0830 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));cursor:pointer;transition:opacity .45s ease,transform .45s ease}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash .sl{width:96px;height:96px;border-radius:28px;background:#fff;color:#2A0F45;display:flex;align-items:center;justify-content:center;font:800 48px Montserrat,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#splash h1{font:800 34px Montserrat,sans-serif;margin:26px 0 6px;letter-spacing:-.01em}
+#splash .tg{font-size:16px;color:#D6C2F0;letter-spacing:.04em}
+#splash .dt{font:700 11px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C9A8F2;margin-top:34px}
+#splash button{margin-top:16px;min-height:52px;padding:0 34px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font:700 15px 'DM Sans',sans-serif;letter-spacing:.06em;cursor:pointer;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,242,.45)}50%{box-shadow:0 0 0 12px rgba(201,168,242,0)}}
+@media (prefers-reduced-motion:reduce){#splash button{animation:none}#splash{transition:none}}
 </style>
 </head>
 <body>
+<div id="splash" role="dialog" aria-label="Welcome">
+  <div class="sl" aria-hidden="true">J</div>
+  <h1>J's OS</h1>
+  <div class="tg">One Day at a Time</div>
+  <div class="dt" id="splashDate"></div>
+  <button id="enter" type="button">Tap to enter</button>
+</div>
 <div class="app">
   <nav class="side" id="side" aria-label="Main"></nav>
   <main><div class="wrap" id="view"></div></main>
@@ -411,6 +427,7 @@ document.getElementById("importFile").addEventListener("change",e=>{
  r.readAsText(f);e.target.value="";
 });
 render();
+(function(){const sp=document.getElementById("splash"),d=now();document.getElementById("splashDate").textContent=DAYN[d.getDay()]+" · "+MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();function go(){sp.classList.add("out");setTimeout(()=>sp.remove(),500)}sp.addEventListener("click",go);document.getElementById("enter").focus()})();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
